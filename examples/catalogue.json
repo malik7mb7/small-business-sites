@@ -1,0 +1,121 @@
+{
+  "template": "catalogue",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "demo": true,
+  "theme": {
+    "color": "#2f6b3a"
+  },
+  "currency": "JOD",
+  "business": {
+    "name": {
+      "ar": "دكان الزيتونة",
+      "en": "The Olive Shop"
+    },
+    "tagline": {
+      "ar": "مونة بيتية: اختر ما تريد وأرسل الطلب على واتساب",
+      "en": "Home pantry goods: pick what you want and send the order on WhatsApp"
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "ar": "الزيت والزيتون",
+        "en": "Oil and olives"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "زيت زيتون (لتر)",
+            "en": "Olive oil (1 litre)"
+          },
+          "price": "8.500",
+          "description": {
+            "ar": "عصرة أولى على البارد",
+            "en": "Cold pressed, extra virgin"
+          }
+        },
+        {
+          "name": {
+            "ar": "زيتون أخضر (كيلوغرام)",
+            "en": "Green olives (1 kg)"
+          },
+          "price": "4.000"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المونة",
+        "en": "Pantry"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "زعتر بلدي (نصف كيلوغرام)",
+            "en": "Zaatar mix (500 g)"
+          },
+          "price": "3.250",
+          "description": {
+            "ar": "زعتر وسمسم وسماق",
+            "en": "Thyme, sesame and sumac"
+          }
+        },
+        {
+          "name": {
+            "ar": "مكدوس (مرطبان)",
+            "en": "Makdous (jar)"
+          },
+          "price": "5.750",
+          "description": {
+            "ar": "باذنجان محشو بالجوز والفليفلة",
+            "en": "Aubergines stuffed with walnuts and pepper"
+          }
+        },
+        {
+          "name": {
+            "ar": "لبنة مكعزلة (مرطبان)",
+            "en": "Labneh balls (jar)"
+          },
+          "price": "4.500"
+        },
+        {
+          "name": {
+            "ar": "دبس رمان",
+            "en": "Pomegranate molasses"
+          },
+          "price": "2.750"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "country": "JO",
+    "phone": "+962 79 000 0000",
+    "whatsapp": "+962 79 000 0000",
+    "email": "hello@example.com",
+    "address": {
+      "ar": "سوق تجريبي، السلط",
+      "en": "Example market, Salt"
+    }
+  },
+  "hours": [
+    {
+      "days": {
+        "ar": "السبت إلى الخميس",
+        "en": "Saturday to Thursday"
+      },
+      "from": "09:00",
+      "to": "21:00"
+    },
+    {
+      "days": {
+        "ar": "الجمعة",
+        "en": "Friday"
+      },
+      "closed": true
+    }
+  ]
+}

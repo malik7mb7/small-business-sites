@@ -1,0 +1,144 @@
+{
+  "template": "menu",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "demo": true,
+  "theme": {
+    "color": "#8c2f1b"
+  },
+  "url": "https://example.com/menu/",
+  "currency": "JOD",
+  "business": {
+    "name": {
+      "ar": "مطعم نجمة الحارة",
+      "en": "Star of the Quarter"
+    },
+    "tagline": {
+      "ar": "فطور شعبي من السابعة صباحاً",
+      "en": "Local breakfast from seven in the morning"
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "ar": "الفطور",
+        "en": "Breakfast"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "حمص بالزيت",
+            "en": "Hummus with olive oil"
+          },
+          "price": "1.500",
+          "description": {
+            "ar": "حمص مطحون مع الطحينة وزيت الزيتون",
+            "en": "Ground chickpeas with tahini and olive oil"
+          }
+        },
+        {
+          "name": {
+            "ar": "فول مدمس",
+            "en": "Ful medames"
+          },
+          "price": "1.250",
+          "description": {
+            "ar": "فول بالليمون والثوم والكمون",
+            "en": "Fava beans with lemon, garlic and cumin"
+          }
+        },
+        {
+          "name": {
+            "ar": "فلافل (عشر حبات)",
+            "en": "Falafel (ten pieces)"
+          },
+          "price": "1.000"
+        },
+        {
+          "name": {
+            "ar": "فتة حمص",
+            "en": "Hummus fatteh"
+          },
+          "price": "2.750",
+          "description": {
+            "ar": "خبز محمص ولبن وحمص وصنوبر",
+            "en": "Toasted bread, yoghurt, chickpeas and pine nuts"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المعجنات",
+        "en": "Bakery"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "منقوشة زعتر",
+            "en": "Zaatar manakish"
+          },
+          "price": "0.600"
+        },
+        {
+          "name": {
+            "ar": "منقوشة جبنة",
+            "en": "Cheese manakish"
+          },
+          "price": "1.100"
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المشروبات",
+        "en": "Drinks"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "شاي بالنعنع",
+            "en": "Mint tea"
+          },
+          "price": "0.500"
+        },
+        {
+          "name": {
+            "ar": "قهوة عربية",
+            "en": "Arabic coffee"
+          },
+          "price": "0.750"
+        },
+        {
+          "name": {
+            "ar": "عصير ليمون بالنعنع",
+            "en": "Lemon and mint juice"
+          },
+          "price": "1.750"
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "country": "JO",
+    "phone": "+962 79 000 0000",
+    "whatsapp": "+962 79 000 0000",
+    "email": "hello@example.com",
+    "address": {
+      "ar": "حي تجريبي، إربد",
+      "en": "Example district, Irbid"
+    }
+  },
+  "hours": [
+    {
+      "days": {
+        "ar": "كل يوم",
+        "en": "Every day"
+      },
+      "from": "07:00",
+      "to": "16:00"
+    }
+  ]
+}

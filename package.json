@@ -1,0 +1,22 @@
+{
+  "name": "small-business-sites",
+  "version": "0.1.0",
+  "description": "Free Arabic and English templates for small businesses: landing page, QR restaurant menu, WhatsApp product catalogue and a small site from one data file.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/small-business-sites#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/small-business-sites.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build-examples.mjs",
+    "readme:check": "node scripts/readme-check.mjs README.md"
+  }
+}

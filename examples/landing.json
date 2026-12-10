@@ -1,0 +1,85 @@
+{
+  "template": "landing",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "demo": true,
+  "theme": {
+    "color": "#1d4e89"
+  },
+  "business": {
+    "name": {
+      "ar": "ورشة الميزان",
+      "en": "Al Mizan Workshop"
+    },
+    "tagline": {
+      "ar": "إصلاح الأجهزة المنزلية في بيتك أو في ورشتنا",
+      "en": "Home appliance repair, at your place or ours"
+    },
+    "about": {
+      "ar": "نصلح الغسالات والثلاجات والأفران. نفحص الجهاز أولاً، ثم نخبرك بالكلفة قبل أن نبدأ.",
+      "en": "We repair washing machines, fridges and ovens. We inspect first and tell you the cost before we start."
+    }
+  },
+  "highlights": [
+    {
+      "title": {
+        "ar": "السعر قبل العمل",
+        "en": "Price before work"
+      },
+      "text": {
+        "ar": "لا نبدأ بالإصلاح قبل موافقتك على الكلفة.",
+        "en": "No repair starts until you agree to the cost."
+      }
+    },
+    {
+      "title": {
+        "ar": "ضمان مكتوب",
+        "en": "Written warranty"
+      },
+      "text": {
+        "ar": "ضمان على القطعة المبدلة وعلى العمل.",
+        "en": "The replaced part and the labour are covered."
+      }
+    },
+    {
+      "title": {
+        "ar": "زيارة منزلية",
+        "en": "Home visits"
+      },
+      "text": {
+        "ar": "نصل إليك في الموعد الذي تختاره.",
+        "en": "We come at the time you choose."
+      }
+    }
+  ],
+  "contact": {
+    "country": "JO",
+    "phone": "+962 79 000 0000",
+    "whatsapp": "+962 79 000 0000",
+    "email": "hello@example.com",
+    "address": {
+      "ar": "شارع تجريبي 1، عمّان",
+      "en": "1 Example Street, Amman"
+    },
+    "mapUrl": "https://example.com/map"
+  },
+  "hours": [
+    {
+      "days": {
+        "ar": "السبت إلى الخميس",
+        "en": "Saturday to Thursday"
+      },
+      "from": "09:00",
+      "to": "21:00"
+    },
+    {
+      "days": {
+        "ar": "الجمعة",
+        "en": "Friday"
+      },
+      "closed": true
+    }
+  ]
+}

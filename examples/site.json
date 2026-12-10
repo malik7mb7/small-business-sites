@@ -1,0 +1,130 @@
+{
+  "template": "site",
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "demo": true,
+  "theme": {
+    "color": "#e0a526"
+  },
+  "currency": "JOD",
+  "business": {
+    "name": {
+      "ar": "مشتل السنابل",
+      "en": "Sanabel Nursery"
+    },
+    "tagline": {
+      "ar": "أشتال ونباتات وتنسيق حدائق منزلية",
+      "en": "Seedlings, plants and home garden design"
+    },
+    "about": {
+      "ar": "مشتل صغير للنباتات المناسبة لمناخنا. نساعدك على اختيار ما يعيش في شرفتك أو حديقتك بأقل قدر من الماء.\n\nنبيع الأشتال، ونجهز الأحواض، ونعتني بالحدائق المنزلية باشتراك شهري.",
+      "en": "A small nursery for plants that suit our climate. We help you choose what will live on your balcony or in your garden with little water.\n\nWe sell seedlings, prepare planters and look after home gardens by monthly subscription."
+    }
+  },
+  "highlights": [
+    {
+      "title": {
+        "ar": "نباتات متأقلمة",
+        "en": "Plants that cope"
+      },
+      "text": {
+        "ar": "نختار ما يتحمل الصيف الجاف.",
+        "en": "We pick what survives a dry summer."
+      }
+    },
+    {
+      "title": {
+        "ar": "نصيحة قبل البيع",
+        "en": "Advice first"
+      },
+      "text": {
+        "ar": "أرسل صورة المكان ونقترح عليك.",
+        "en": "Send a photo of the spot and we suggest."
+      }
+    }
+  ],
+  "services": [
+    {
+      "title": {
+        "ar": "تنسيق الشرفات",
+        "en": "Balcony design"
+      },
+      "text": {
+        "ar": "أحواض وتربة ونباتات تناسب اتجاه الشمس.",
+        "en": "Planters, soil and plants to match the sun."
+      },
+      "price": "35"
+    },
+    {
+      "title": {
+        "ar": "العناية الشهرية",
+        "en": "Monthly care"
+      },
+      "text": {
+        "ar": "تقليم وتسميد وفحص الري.",
+        "en": "Pruning, feeding and irrigation checks."
+      },
+      "price": "20"
+    },
+    {
+      "title": {
+        "ar": "شبكة ري بالتنقيط",
+        "en": "Drip irrigation"
+      },
+      "text": {
+        "ar": "تركيب شبكة بسيطة مع مؤقت.",
+        "en": "A simple network with a timer."
+      },
+      "price": "45"
+    },
+    {
+      "title": {
+        "ar": "أشتال الموسم",
+        "en": "Seasonal seedlings"
+      },
+      "text": {
+        "ar": "خضار وأعشاب للزراعة المنزلية.",
+        "en": "Vegetables and herbs for home growing."
+      }
+    }
+  ],
+  "contact": {
+    "country": "JO",
+    "phone": "+962 79 000 0000",
+    "whatsapp": "+962 79 000 0000",
+    "email": "hello@example.com",
+    "address": {
+      "ar": "طريق تجريبي، مادبا",
+      "en": "Example road, Madaba"
+    },
+    "mapUrl": "https://example.com/map",
+    "links": [
+      {
+        "label": {
+          "ar": "صفحتنا",
+          "en": "Our page"
+        },
+        "url": "https://example.com/page"
+      }
+    ]
+  },
+  "hours": [
+    {
+      "days": {
+        "ar": "السبت إلى الخميس",
+        "en": "Saturday to Thursday"
+      },
+      "from": "09:00",
+      "to": "21:00"
+    },
+    {
+      "days": {
+        "ar": "الجمعة",
+        "en": "Friday"
+      },
+      "closed": true
+    }
+  ]
+}
