@@ -4,25 +4,51 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { buildSite } from "../src/build.mjs";
+
+const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 
 // Written into every output folder, so a later build knows the folder is its own.
 export const MARKER = ".small-business-sites";
 const HELP = `Usage: node bin/build.mjs <data.json> --out <folder>
 
 Reads one data file and writes the website into <folder>.
-The folder must be empty, new, or one that this tool wrote before.`;
+The folder must be empty, new, or one that this tool wrote before.
+
+Options:
+  --out <folder>   Where to write the website (also --out=<folder>)
+  -h, --help       Show this help
+  --version        Show the version
+
+Exit codes: 0 done, 1 problem with the data or the folder, 2 wrong usage.`;
 
 export function main(argv = process.argv.slice(2), out = console) {
   if (argv.includes("--help") || argv.includes("-h")) {
     out.log(HELP);
     return 0;
   }
-  const at = argv.indexOf("--out");
-  const dir = at === -1 ? undefined : argv[at + 1];
-  const rest = argv.filter((_, i) => at === -1 || (i !== at && i !== at + 1));
-  if (!dir || dir.startsWith("-") || rest.length !== 1 || rest[0].startsWith("-")) {
-    out.error(HELP);
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: argv,
+      options: { out: { type: "string" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" } },
+      allowPositionals: true,
+    });
+  } catch (err) {
+    const message = err.code === "ERR_PARSE_ARGS_UNKNOWN_OPTION" ? err.message.split(". ")[0] : err.message;
+    out.error(`${message}\n\n${HELP}`);
+    return 2;
+  }
+  if (parsed.values.version) {
+    out.log(VERSION);
+    return 0;
+  }
+  const dir = parsed.values.out;
+  const rest = parsed.positionals;
+  const problem = !dir ? "--out <folder> is missing." : rest.length !== 1 ? "Give exactly one data file." : null;
+  if (problem) {
+    out.error(`${problem}\n\n${HELP}`);
     return 2;
   }
   let data;

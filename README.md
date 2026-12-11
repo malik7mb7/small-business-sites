@@ -41,16 +41,20 @@ All businesses, numbers and addresses in the examples and screenshots are invent
 
 ## Quick start
 
-Download or clone this repository, open a terminal in its folder and build the four examples:
+Get the code, go into its folder and build the four examples:
 
 ```bash
+git clone https://github.com/malik7mb7/small-business-sites.git
+cd small-business-sites
 npm run build
 ```
+
+Without Git, download the ZIP file from the green **Code** button on GitHub, unpack it and open a terminal in its folder.
 
 Output:
 
 ```text
-> small-business-sites@0.1.0 build
+> small-business-sites@0.1.1 build
 > node scripts/build-examples.mjs
 
 write  index.html
@@ -86,6 +90,8 @@ Open `dist/menu/index.html` (or any other `index.html`) in a browser to see the 
 ```bash
 node bin/build.mjs <data.json> --out <folder>
 ```
+
+`--out=<folder>` works too. `node bin/build.mjs --help` prints the options, and `--version` prints the version. The exit code is 0 when the site was written, 1 for a problem with the data or the folder, and 2 for wrong usage.
 
 The easiest way to start is to copy the file in [examples/](examples/) that is closest to your business, change the texts and build it.
 
@@ -262,7 +268,7 @@ Phone number rules:
 - For the ten countries above, `whatsapp` must be a mobile number. A landline of these countries is refused.
 - For other countries, write `+` or `00` and the full number.
 
-The mobile number code is copied from the author's arabic-kit project. Its patterns cover mobile ranges in use in 2026.
+The mobile number code is `js/phone.js` and `js/text.js` from the author's arabic-kit project, tag v0.1.2, copied unchanged into `src/vendor/arabic-kit/`. A test checks their sha256 hashes. Its patterns cover mobile ranges in use in 2026.
 
 ### Opening hours
 
@@ -327,6 +333,8 @@ The map link and the links in `contact.links` work in a demo too. The table card
 npm test
 npm run readme:check
 ```
+
+CI runs both on Ubuntu and Windows with Node.js 22 and 24. macOS is not tested.
 
 Two optional checks need Python. They are not needed to build a site.
 

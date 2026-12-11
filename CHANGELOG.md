@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Changed
+
+- The mobile number code is now arabic-kit v0.1.2 `js/phone.js` and `js/text.js`, copied unchanged into `src/vendor/arabic-kit/`, with a test of their sha256 hashes. `src/phone.mjs` only adapts the names.
+
+### Added
+
+- `bin/build.mjs` accepts `--out=<folder>` as well as `--out <folder>`, prints the version with `--version`, and says what is wrong in a usage error.
+- The README Quick start shows the `git clone` command.
+
 ### Fixed
 
 - A phone or WhatsApp number copied with hidden direction marks around it is now accepted.

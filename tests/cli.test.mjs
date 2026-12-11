@@ -49,3 +49,27 @@ test("reports bad data, bad JSON and bad arguments", (t) => {
   for (const argv of [[], [file], [file, "--out"], [file, file, "--out", out], ["--x", "--out", out]]) assert.equal(run(argv).code, 2);
   assert.equal(run(["--help"]).code, 0);
 });
+
+test("--out=<folder> works like --out <folder>", (t) => {
+  const out = join(temp(t), "site");
+  const result = run([landing, `--out=${out}`]);
+  assert.equal(result.code, 0, result.text);
+  assert.ok(existsSync(join(out, "en", "index.html")));
+});
+
+test("--version prints the version from package.json; --help works anywhere; usage errors say what is wrong", () => {
+  const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const v = run(["--version"]);
+  assert.equal(v.code, 0);
+  assert.equal(v.text, version);
+  for (const argv of [["--help"], ["-h"], [landing, "--help"], [landing, "--out", "x", "-h"]]) {
+    const h = run(argv);
+    assert.equal(h.code, 0, argv.join(" "));
+    assert.match(h.text, /Usage: node bin\/build\.mjs/);
+    assert.match(h.text, /--version/);
+  }
+  assert.match(run(["--outx", "y", landing]).text, /Unknown option/);
+  assert.match(run([landing]).text, /--out <folder> is missing/);
+  assert.match(run([landing, landing, "--out", "x"]).text, /exactly one data file/);
+  assert.equal(run(["--out", "--version"]).code, 2);
+});

@@ -1,6 +1,6 @@
 {
   "name": "small-business-sites",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Free Arabic and English templates for small businesses: landing page, QR restaurant menu, WhatsApp product catalogue and a small site from one data file.",
   "type": "module",
   "private": true,
