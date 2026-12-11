@@ -1,6 +1,7 @@
 // Mobile number parsing and formatting.
 // Copied from arabic-kit (js/phone.js, with toLatinDigits from js/text.js), version 0.1.0, MIT,
-// Copyright (c) 2026 malik7mb7. Changes: both files merged, helpers not used here removed.
+// Copyright (c) 2026 malik7mb7. Changes: both files merged, helpers not used here removed,
+// isolate marks (U+2066-U+2069) and the Arabic letter mark (U+061C) also removed from numbers.
 // Patterns describe mobile ranges in use in 2026; operators add new ranges from time to time.
 
 const ARABIC_INDIC = "٠١٢٣٤٥٦٧٨٩";
@@ -30,8 +31,11 @@ const COUNTRIES = Object.freeze({
 export const MOBILE_COUNTRIES = Object.freeze(Object.keys(COUNTRIES));
 export const DIAL_CODES = Object.freeze(Object.values(COUNTRIES).map((c) => c.code));
 
+/** Direction marks that phones and chat apps put around a copied number. */
+export const DIRECTION_MARKS = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
 export function cleanNumber(input) {
-  return toLatinDigits(String(input)).replace(/[\s\-(). \u200e\u200f\u202a-\u202e]/g, "");
+  return toLatinDigits(String(input)).replace(DIRECTION_MARKS, "").replace(/[\s\-().]/g, "");
 }
 
 /**

@@ -173,7 +173,7 @@ In the tables below, "text" means a text in every language of the site:
 
 When the site has one language, you can write a plain text instead, such as `"Coffee"`.
 
-A text must have at least one visible character. Spaces at both ends are removed. Tabs, control characters, Unicode line and paragraph separators and direction-override characters are refused. Line breaks are allowed only in `business.about`, where an empty line starts a new paragraph.
+A text must have at least one visible character. Spaces, tabs and line breaks at both ends are removed. Inside a text, tabs, control characters, Unicode line and paragraph separators and direction-override characters are refused. Line breaks are allowed only in `business.about`, where an empty line starts a new paragraph.
 
 ### Keys used by all templates
 
@@ -258,7 +258,7 @@ Phone number rules:
 
 - With a country code: `+962 79 000 0000` or `00962 79 000 0000`.
 - Without one, with `contact.country` set to `JO`: `079 000 0000`.
-- Spaces, dashes, dots, brackets and Arabic digits are accepted. At most 30 characters.
+- Spaces, dashes, dots, brackets and Arabic digits are accepted, and so are the hidden direction marks that phones add to a copied number. At most 30 characters.
 - For the ten countries above, `whatsapp` must be a mobile number. A landline of these countries is refused.
 - For other countries, write `+` or `00` and the full number.
 
@@ -311,6 +311,7 @@ The map link and the links in `contact.links` work in a demo too. The table card
 - No online payment. The catalogue prepares a WhatsApp message, and nothing is sent until the customer presses send in WhatsApp.
 - The cart is not saved between visits.
 - No contact form, no visual editor and no hosting.
+- Each page has a title and a description for search engines, but no structured data (JSON-LD), no social preview tags and no `hreflang` links between the two languages.
 - Arabic and English only. The interface texts, such as headings and button labels, are in [src/strings.mjs](src/strings.mjs).
 - Without JavaScript, the catalogue cannot count quantities. It shows a link to message the business instead.
 - A quantity is a whole number from 0 to 99. It can be typed in Western, Arabic-Indic or Persian digits.

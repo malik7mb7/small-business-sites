@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { validate, MAX_PRICE } from "../src/validate.mjs";
 import { buildSite } from "../src/build.mjs";
 import { stylesheet } from "../src/styles.mjs";
@@ -90,4 +93,37 @@ test("source files hold no invisible characters", () => {
       assert.doesNotMatch(text, /[\p{Cf}\p{Zl}\p{Zp}]/u, folder + name);
     }
   }
+});
+
+test("a number copied from a phone with direction marks around it is read", () => {
+  const data = example("landing");
+  for (const copied of ["\u202a+962 79 123 4567\u202c", "\u2066+962 79 123 4567\u2069", "\u200f٠٧٩١٢٣٤٥٦٧\u061c"]) {
+    data.contact.whatsapp = copied;
+    assert.equal(validate(data).contact.whatsapp.e164, "+962791234567", JSON.stringify(copied));
+  }
+  // Other texts still refuse them.
+  failsWith("landing", (d) => { d.business.name.en = "\u202eabc"; }, "business.name.en", /direction-override/);
+});
+
+test("a line with only spaces between two paragraphs starts a new paragraph", () => {
+  const data = example("landing");
+  data.business.about = { ar: "أ", en: "One\n   \nTwo" };
+  const page = buildSite(data).get("en/index.html");
+  assert.match(page, /<p>One<\/p><p>Two<\/p>/);
+});
+
+test("the WhatsApp row of the contact list is named in the page language", () => {
+  const files = buildSite(example("landing"));
+  assert.match(files.get("index.html"), /<dt>واتساب<\/dt>/);
+  assert.match(files.get("en/index.html"), /<dt>WhatsApp<\/dt>/);
+});
+
+test("the README shows the real output of npm run build", () => {
+  const root = fileURLToPath(new URL("../", import.meta.url));
+  const readme = readFileSync(join(root, "README.md"), "utf8").replace(/\r\n/g, "\n");
+  const block = /## Quick start[\s\S]*?```text\n([\s\S]*?)```/.exec(readme)[1];
+  const shown = block.split("\n").filter((line) => !line.startsWith("> ")).join("\n").trim();
+  const run = spawnSync(process.execPath, ["scripts/build-examples.mjs"], { cwd: root, encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stdout.replace(/\r\n/g, "\n").trim(), shown);
 });

@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- A phone or WhatsApp number copied with hidden direction marks around it is now accepted.
+- In `business.about`, a line with only spaces on it now separates two paragraphs.
+- The WhatsApp row of the contact list is named in Arabic on Arabic pages.
+- `npm run build` prints the output folders as relative paths, as shown in the README.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

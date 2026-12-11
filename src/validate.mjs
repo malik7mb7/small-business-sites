@@ -1,7 +1,7 @@
 // Check a data file and turn it into clean values. Every error names the field.
 
 import { safeUrl, safeEmail } from "./links.mjs";
-import { parseMobile, cleanNumber, formatInternational, toLatinDigits, DIAL_CODES, MOBILE_COUNTRIES } from "./phone.mjs";
+import { parseMobile, cleanNumber, formatInternational, toLatinDigits, DIAL_CODES, MOBILE_COUNTRIES, DIRECTION_MARKS } from "./phone.mjs";
 import { qrCapacity } from "./qr.mjs";
 
 export class DataError extends Error {
@@ -93,7 +93,8 @@ function link(value, field) {
 // A number that can receive calls or WhatsApp: a mobile of a known country, or any +number outside those countries.
 function phoneNumber(value, field, country, { landline = false } = {}) {
   if (typeof value === "number") throw new DataError(field, 'write it in quotes, for example "+962 79 000 0000"');
-  const input = text(value, field, { max: 30 });
+  // A number copied from a phone often comes wrapped in direction marks. Only digits reach the page, so drop them.
+  const input = text(typeof value === "string" ? value.replace(DIRECTION_MARKS, "") : value, field, { max: 30 });
   const mobile = parseMobile(input, { country });
   if (mobile) return { e164: mobile.e164, display: formatInternational(mobile) };
   const clean = cleanNumber(input).replace(/^00/, "+");

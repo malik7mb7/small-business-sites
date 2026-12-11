@@ -127,7 +127,7 @@ export function contactSection(ctx) {
   const external = (url) => html`<a href="${url}" rel="noopener noreferrer" dir="ltr">${new URL(url).hostname}</a>`;
   const rows = [
     phone && [t.phone, linked(`tel:${phone.e164}`, phone.display)],
-    whatsapp && ["WhatsApp", linked(`https://wa.me/${whatsapp.e164.slice(1)}`, whatsapp.display)],
+    whatsapp && [t.whatsappName, linked(`https://wa.me/${whatsapp.e164.slice(1)}`, whatsapp.display)],
     email && [t.email, linked(`mailto:${email}`, email)],
     address && [t.address, L(address)],
     mapUrl && [t.map, external(mapUrl)],
@@ -155,7 +155,8 @@ export function sectionLinks(ctx) {
   return html`<nav class="chips" aria-label="${t.sections}"><ul>${data.sections.map((s, i) => html`<li><a href="#s${i + 1}">${L(s.title)}</a></li>`)}</ul></nav>`;
 }
 
-export const paragraphs = (text) => text.split(/\n{2,}/).map((p) => html`<p>${p}</p>`);
+// A line with only spaces on it also ends a paragraph: editors often leave them.
+export const paragraphs = (text) => text.split(/\n\s*\n/).map((p) => html`<p>${p.trim()}</p>`);
 
 /** The optional "about" text at the top of a menu or catalogue. */
 export const intro = ({ data, L }) => data.business.about && html`<div class="lead">${paragraphs(L(data.business.about))}</div>`;

@@ -3,7 +3,7 @@
 export const STRINGS = Object.freeze({
   ar: {
     skip: "انتقل إلى المحتوى", other: "English", demo: "نسخة تجريبية: النشاط التجاري وأرقامه وبياناته وهمية.",
-    call: "اتصال", whatsapp: "راسلنا على واتساب", email: "البريد الإلكتروني", phone: "الهاتف", address: "العنوان",
+    call: "اتصال", whatsapp: "راسلنا على واتساب", whatsappName: "واتساب", email: "البريد الإلكتروني", phone: "الهاتف", address: "العنوان",
     map: "الموقع على الخريطة", contact: "تواصل معنا", hours: "ساعات العمل", closed: "مغلق", highlights: "ما يميزنا",
     sections: "الأقسام", home: "الرئيسية", services: "خدماتنا", about: "من نحن", pages: "صفحات الموقع", allServices: "جميع الخدمات",
     qrTitle: "القائمة على هاتفك", scan: "امسح الرمز لعرض القائمة", qrAlt: "رمز QR لعنوان قائمة الطعام",
@@ -16,7 +16,7 @@ export const STRINGS = Object.freeze({
   },
   en: {
     skip: "Skip to content", other: "العربية", demo: "Demo: this business, its numbers and its details are invented.",
-    call: "Call", whatsapp: "Message us on WhatsApp", email: "Email", phone: "Phone", address: "Address",
+    call: "Call", whatsapp: "Message us on WhatsApp", whatsappName: "WhatsApp", email: "Email", phone: "Phone", address: "Address",
     map: "View on the map", contact: "Contact us", hours: "Opening hours", closed: "Closed", highlights: "Why us",
     sections: "Sections", home: "Home", services: "Services", about: "About us", pages: "Site pages", allServices: "All services",
     qrTitle: "The menu on your phone", scan: "Scan to see the menu", qrAlt: "QR code with the address of the menu",
